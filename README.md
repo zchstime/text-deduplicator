@@ -32,6 +32,22 @@ text-dedupe examples/notes.txt --threshold 0.75
 
 Use the synthetic [`examples/`](examples/) data for a safe first run. Run `text-dedupe --help` for the complete command reference.
 
+## Compare Markdown sections
+
+```bash
+text-dedupe notes.md --markdown --json
+```
+
+By default, blank lines separate blocks. With `--markdown`, a heading
+(`#` through `######`) starts a block that includes the heading and all
+paragraphs up to the next heading, regardless of level. Nonempty introductory
+text forms its own block. Heading-like lines in backtick or tilde fences
+stay in the block. Underlined (Setext) headings are not separators.
+
+The report gives each matching pair's starting line numbers (one-based).
+In JSON, `a` and `b` are still block numbers; `a_line` and `b_line` point
+back to the source file.
+
 ## Design
 
 ```text
